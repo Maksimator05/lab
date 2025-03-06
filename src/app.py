@@ -1,6 +1,6 @@
 import tornado.web
 import json
-from functional import calculate  # Импортируем функцию из functional.py
+from src.functional import calculate  # Импортируем функцию из functional.py
 
 
 class Calculator(tornado.web.RequestHandler):
