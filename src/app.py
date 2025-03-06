@@ -4,7 +4,7 @@ from src.functional import calculate  # Импортируем функцию и
 
 
 class Calculator(tornado.web.RequestHandler):
-    def get(self):
+    def get(self) -> None:
         try:
             # Получаем аргументы из запроса
             a = float(self.get_argument('a'))
@@ -26,7 +26,7 @@ class Calculator(tornado.web.RequestHandler):
             self.write(json.dumps({"error": "Неверные аргументы"}))
 
 
-def make_app():
+def make_app() -> tornado.web.Application:
     return tornado.web.Application([
         (r"/", Calculator),
     ])
