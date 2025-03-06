@@ -2,6 +2,7 @@ import tornado.web
 import json
 from functional import calculate  # Импортируем функцию из functional.py
 
+
 class Calculator(tornado.web.RequestHandler):
     def get(self):
         try:
@@ -24,10 +25,12 @@ class Calculator(tornado.web.RequestHandler):
             self.set_status(400)
             self.write(json.dumps({"error": "Неверные аргументы"}))
 
+
 def make_app():
     return tornado.web.Application([
         (r"/", Calculator),
     ])
+
 
 if __name__ == "__main__":
     app = make_app()
