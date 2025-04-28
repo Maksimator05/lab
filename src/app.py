@@ -1,18 +1,19 @@
 import tornado.web
 import json
-from src.functional import calculate  # Импортируем функцию из functional.py
+from typing import Union, Dict
+from src.functional import calculate  # Предполагается, что calculate аннотирована
 
 
 class Calculator(tornado.web.RequestHandler):
     def get(self) -> None:
         try:
-            # Получаем аргументы из запроса
-            a = float(self.get_argument('a'))
-            b = float(self.get_argument('b'))
-            operation = self.get_argument('operation')
+            # Получаем аргументы из запроса с явными типами
+            a: float = float(self.get_argument('a'))
+            b: float = float(self.get_argument('b'))
+            operation: str = self.get_argument('operation')
 
             # Выполняем вычисление
-            result = calculate(a, b, operation)
+            result: Union[Dict[str, float], Dict[str, str]] = calculate(a, b, operation)
 
             # Если в результате есть ошибка, возвращаем её с кодом 400
             if "error" in result:
