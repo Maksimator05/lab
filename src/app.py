@@ -2,7 +2,7 @@ import tornado.web
 import json
 from typing import Union, Dict
 from src.functional import calculate  # Предполагается, что calculate аннотирована
-
+#может что то тттт
 
 class Calculator(tornado.web.RequestHandler):
     def get(self) -> None:

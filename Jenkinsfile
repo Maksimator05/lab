@@ -16,7 +16,7 @@ pipeline {
         }
         stage('Prepare') {
             steps {
-                    /* аналогично подготовительному этапу во 3 л.р.*/
+
                     sh 'python --version'
                     sh 'pip install virtualenv'
                     sh 'python -m virtualenv venv'
@@ -27,8 +27,8 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'venv/bin/python -m unittest discover -s "./test" -p "*_test.py"'
-                sh 'venv/bin/flake8 . --exclude=venv,./.local' // Запуск flake8
-                sh 'venv/bin/mypy .' // Запуск mypy
+                sh 'venv/bin/flake8 . --exclude=venv,./.local'
+                sh 'venv/bin/mypy .'
             }
         }
     }
