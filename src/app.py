@@ -1,6 +1,5 @@
 import tornado.web
 import tornado.ioloop
-import json
 from typing import Union, Dict
 
 try:
